@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/pizzeria-kod-mome/sw.js', { scope: '/pizzeria-kod-mome/' })})}

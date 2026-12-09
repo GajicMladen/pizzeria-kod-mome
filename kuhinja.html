@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="sr" data-tenant="kodmome">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="description" content="Portal za kuhinju — Kod Mome" />
+    <meta name="theme-color" content="#2A1A10" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kuhinja" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/pizzeria-kod-mome/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/pizzeria-kod-mome/apple-touch-icon.png" />
+    <!-- The kitchen's own manifest, in the HTML from the start: iOS Safari reads the manifest link when the page loads and
+         ignores a later change by the app, so a dynamically swapped link made "Add to Home Screen" install the customer app. -->
+    <link rel="manifest" href="/pizzeria-kod-mome/manifest-kuhinja.webmanifest" />
+    <title>Kuhinja · Kod Mome</title>
+    <style>
+      /* Splash painted before the JS bundle arrives: the kitchen is dark, so the splash is too. */
+      html, body, #root { height: 100%; margin: 0; }
+      body { background: #2A1A10; }
+      .splash { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--color-cream-100, #fff); }
+      .splash-name { font-family: var(--font-display, sans-serif); font-weight: var(--display-weight, 400); font-size: calc(40px * var(--display-scale, 1)); letter-spacing: var(--display-tracking, 0.02em); text-transform: var(--display-case, none); }
+      .splash-sub { font: 600 12px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
+    </style>
+  <style id="tenant-theme">
+ html[data-tenant="kodmome"] {
+  --color-cream-50: #FFFAF0;
+  --color-cream-100: #FCF1DD;
+  --color-cream-200: #F5E4C6;
+  --color-cream-300: #EAD3AE;
+  --color-cream-400: #D2B78C;
+  --color-azure-100: #FCE8D3;
+  --color-azure-200: #F0A55E;
+  --color-azure-300: #E37E24;
+  --color-azure-400: #C96A16;
+  --color-on-primary: #2A1A10;
+  --color-forest-950: #1C110A;
+  --color-forest-900: #2A1A10;
+  --color-forest-800: #3A2518;
+  --color-forest-700: #4A3021;
+  --color-forest-600: #654635;
+  --color-forest-500: #82624F;
+  --color-forest-400: #A38672;
+  --color-flame-100: #FBE2DC;
+  --color-flame-200: #F0AFA3;
+  --color-flame-500: #C2381F;
+  --color-flame-600: #A72E19;
+  --color-flame-700: #872414;
+  --color-tomato-500: #D8432F;
+  --color-tomato-100: #FBE4DF;
+  --color-basil-500: #4E8A3E;
+  --color-basil-100: #E2F0DC;
+  --color-ink: #2A1A10;
+  --color-ink-2: #6A5343;
+  --color-ink-3: #A08B7B;
+  --font-display: "Alfa Slab One", "Rockwell", Georgia, serif;
+  --display-scale: 0.8;
+  --display-tracking: 0.01em;
+  --display-case: uppercase;
+  --display-weight: 400;
+  --motif: radial-gradient(70% 120% at 50% 100%, rgba(255, 214, 150, 0.38) 0%, transparent 70%), repeating-radial-gradient(circle at 50% 100%, rgba(42, 26, 16, 0.07) 0 2px, transparent 2px 26px), linear-gradient(#E37E24, #E37E24);
+  --glass-bg: rgba(252, 241, 221, 0.82);
+ }
+/* self-hosted display font (latin + latin-ext for Serbian diacritics); /pizzeria-kod-mome/ is filled in by vite.config.ts.
+   Alfa Slab One, the heavy wedge-serif closest to the "КОД МОМЕ" lettering of their logo. */
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/pizzeria-kod-mome/fonts/alfaslabone-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/pizzeria-kod-mome/fonts/alfaslabone-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+    
+    <script type="module" crossorigin src="/pizzeria-kod-mome/assets/main-DH-NhkEi.js"></script>
+    <link rel="stylesheet" crossorigin href="/pizzeria-kod-mome/assets/main-CD2tADb8.css"><script id="vite-plugin-pwa:register-sw" src="/pizzeria-kod-mome/registerSW.js"></script></head>
+  <body>
+    <div id="root"><div class="splash"><span class="splash-name">KUHINJA</span><span class="splash-sub">Kod Mome · Učitavanje</span></div></div>
+  </body>
+</html>
